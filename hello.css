@@ -1,0 +1,13 @@
+#one{
+    color: blueviolet;
+}
+.demo{
+    color: aquamarine;
+}
+*{
+    /* background-color: aquamarine; */
+    background-image: url(./pexels-luckysam-137219.jpg);
+    /* background-position: ; */
+    background-repeat: no-repeat;
+    
+}

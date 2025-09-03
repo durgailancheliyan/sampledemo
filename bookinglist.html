@@ -1,0 +1,171 @@
+<!-- <h1>BOOKING LIST</h1>
+  <div class="grid" id="bookingGrid">
+  </div>
+
+  <a href="booking.html" class="add-booking">add new booking</a>
+
+  <script>
+    const booking = document.getElementById('bookingGrid');
+
+    function loadbooking() {
+      booking.innerHTML = ''; 
+      const booking = JSON.parse(localStorage.getItem('booking')) || [];
+      booking.forEach((booking, index) => {
+        const { name, date, number, text } = booking;
+
+        const nameDiv = document.createElement('div');
+        const dateDiv = document.createElement('div');
+        const numberDiv = document.createElement('div');
+        const textDiv = document.createElement('div');
+        const actionDiv = document.createElement('div');
+
+        nameDiv.textContent = name;
+        dateDiv.textContent = date;
+        numberDiv.textContent = number;
+        textDiv.textContent = text;
+
+        const editBtn = document.createElement('button');
+        editBtn.textContent = 'Edit';
+        editBtn.classList.add('edit');
+        editBtn.addEventListener('click', () => editbooking(index));
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.classList.add('delete');
+        deleteBtn.addEventListener('click', () => deletebooking(index));
+
+        const buttonContainer = document.createElement('div');
+        buttonContainer.classList.add('buttons');
+        buttonContainer.appendChild(editBtn);
+        buttonContainer.appendChild(deleteBtn);
+
+        actionDiv.appendChild(buttonContainer);
+
+        bookinggrid.appendChild(nameDiv);
+        bookinggrid.appendChild(dateDiv);
+        bookinggrid.appendChild(numberDiv);
+        bookinggrid.appendChild(textDiv);
+        bookinggrid.appendChild(actionDiv);
+      
+      });
+    }
+
+    function editbooking(index) {
+      const booking = JSON.parse(localStorage.getItem('booking')) || [];
+      const bookin = booking[index];
+      const name = prompt('Edit Name', bookin.name);
+      const date = prompt('Edit date', booking.date);
+      const number = prompt('Edit number', booking.number);
+      const text = prompt('Edit text', booking.text);
+
+      if (name && date && number && text) {
+        booking[index] = { name, date, number, text };
+        localStorage.setItem('booking', JSON.stringify(booking));
+        loadbooking();
+      } else {
+        alert('All fields are required!');
+      }
+    }
+
+    function deletebooking(index) {
+      const booking = JSON.parse(localStorage.getItem('booking')) || [];
+      booking.splice(index, 1);
+      localStorage.setItem('booking', JSON.stringify(booking));
+      loadbooking();
+    }
+
+   
+  </script>
+</body> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Booking List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Booking List</h1>
+  <table id="bookingTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Arrival Date</th>
+        <th>Adults</th>
+        <th>Children</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Booking rows will be inserted here -->
+    </tbody>
+  </table>
+
+  <a href="booking.html">Back to Booking Form</a>
+
+  <script>
+    const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+    const tableBody = document.querySelector('#bookingTable tbody');
+
+    if (bookings.length === 0) {
+      const row = document.createElement('tr');
+      const cell = document.createElement('td');
+      cell.colSpan = 4;
+      cell.textContent = 'No bookings found.';
+      row.appendChild(cell);
+      tableBody.appendChild(row);
+    } else {
+      bookings.forEach(booking => {
+        const row = document.createElement('tr');
+
+        const nameCell = document.createElement('td');
+        nameCell.textContent = booking.name;
+
+        const dateCell = document.createElement('td');
+        dateCell.textContent = booking.date;
+
+        const adultsCell = document.createElement('td');
+        adultsCell.textContent = booking.adults;
+
+        const childrenCell = document.createElement('td');
+        childrenCell.textContent = booking.children;
+
+        row.appendChild(nameCell);
+        row.appendChild(dateCell);
+        row.appendChild(adultsCell);
+        row.appendChild(childrenCell);
+
+        tableBody.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Booking Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"] {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Booking Form</h1>
+
+    <div class="form-group">
+      <input type="text" id="name" placeholder="Enter Name" required>
+    </div>
+
+    <div class="form-group">
+      <input type="date" id="date" placeholder="Arrival Date" required>
+    </div>
+
+    <div class="form-group">
+      <input type="number" id="adults" placeholder="Adults" required>
+    </div>
+
+    <div class="form-group">
+      <input type="number" id="children" placeholder="Children" required>
+    </div>
+
+    <button id="submitBtn">Submit</button>
+    <a href="./bookinglist.html">Go to Booking List</a>
+  </div>
+
+  <script>
+    document.getElementById('submitBtn').addEventListener('click', function () {
+      const name = document.getElementById('name').value.trim();
+      const date = document.getElementById('date').value;
+      const adults = document.getElementById('adults').value.trim();
+      const children = document.getElementById('children').value.trim();
+
+      if (name && date && adults && children) {
+        const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+        bookings.push({ name, date, adults, children });
+        localStorage.setItem('bookings', JSON.stringify(bookings));
+
+        alert('Booking added successfully!');
+
+        document.getElementById('name').value = '';
+        document.getElementById('date').value = '';
+        document.getElementById('adults').value = '';
+        document.getElementById('children').value = '';
+      } else {
+        alert('Please fill in all fields!');
+      }
+    });
+  </script>
+
+</body>
+</html>

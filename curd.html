@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Demo with API (Grid View)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f4f9;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .form-container, .list-container {
+      background: #fff;
+      padding: 20px;
+      margin: 15px auto;
+      border-radius: 8px;
+      max-width: 1000px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    input, textarea, button {
+      padding: 8px;
+      margin: 5px;
+      width: 95%;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      padding: 10px 15px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    /* Grid layout */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .post-card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .post-card h3 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    .post-card p {
+      flex-grow: 1;
+      color: #555;
+    }
+    .post-actions {
+      margin-top: 10px;
+    }
+    .post-actions button {
+      margin-right: 5px;
+      background: #28a745;
+    }
+    .delete-btn {
+      background: #dc3545 !important;
+    }
+  </style>
+</head>
+<body>
+  <h1>CRUD Demo (Grid Layout)</h1>
+
+  <!-- Form -->
+  <div class="form-container">
+    <h2>Add / Edit Post</h2>
+    <input type="hidden" id="postId">
+    <input type="text" id="title" placeholder="Enter Title"><br>
+    <textarea id="body" placeholder="Enter Body" rows="3"></textarea><br>
+    <button onclick="createOrUpdatePost()">Save</button>
+  </div>
+
+  <!-- Grid of Posts -->
+  <div class="list-container">
+    <h2>Posts</h2>
+    <div id="posts" class="posts-grid"></div>
+  </div>
+
+  <script>
+    const API_URL = "https://jsonplaceholder.typicode.com/posts";
+
+    // Fetch and display posts
+    async function fetchPosts() {
+      const res = await fetch(API_URL + "?_limit=8"); // limit 8 for demo
+      const posts = await res.json();
+      const postsDiv = document.getElementById("posts");
+      postsDiv.innerHTML = "";
+      posts.forEach(post => {
+        postsDiv.innerHTML += `
+          <div class="post-card">
+            <h3>${post.title}</h3>
+            <p>${post.body}</p>
+            <div class="post-actions">
+              <button onclick="editPost(${post.id}, '${post.title}', '${post.body}')">Edit</button>
+              <button class="delete-btn" onclick="deletePost(${post.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Create or Update Post
+    async function createOrUpdatePost() {
+      const id = document.getElementById("postId").value;
+      const title = document.getElementById("title").value;
+      const body = document.getElementById("body").value;
+
+      if (id) {
+        // Update
+        await fetch(`${API_URL}/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id, title, body, userId: 1 })
+        });
+        alert("Post Updated!");
+      } else {
+        // Create
+        await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title, body, userId: 1 })
+        });
+        alert("Post Created!");
+      }
+      resetForm();
+      fetchPosts();
+    }
+
+    // Edit Post
+    function editPost(id, title, body) {
+      document.getElementById("postId").value = id;
+      document.getElementById("title").value = title;
+      document.getElementById("body").value = body;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Delete Post
+    async function deletePost(id) {
+      await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+      alert("Post Deleted!");
+      fetchPosts();
+    }
+
+    // Reset Form
+    function resetForm() {
+      document.getElementById("postId").value = "";
+      document.getElementById("title").value = "";
+      document.getElementById("body").value = "";
+    }
+
+    // Load posts on page load
+    fetchPosts();
+  </script>
+</body>
+</html>
